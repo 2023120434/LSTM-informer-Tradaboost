@@ -1,0 +1,72 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+dist/
+build/
+
+# Virtual environments
+venv/
+env/
+ENV/
+.venv
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# PyTorch
+*.pth
+*.pt
+*.ckpt
+
+# Data files (大文件通常不提交)
+# data/raw/*.csv
+# data/processed/*.csv
+# data/sequences/*.npy
+
+# Checkpoints (训练权重，通常不提交大文件)
+checkpoints/**/*.pth
+checkpoints/**/*.pt
+checkpoints/**/*.ckpt
+!checkpoints/.gitkeep
+
+# Results (图片和结果文件，可选)
+# results/plots/*.png
+# results/plots/*.jpg
+# results/predictions/*.csv
+
+# Logs
+*.log
+logs/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Test cache
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Environment variables
+.env
+.env.local
+
+# 确保架构文档被跟踪（明确不忽略）
+!ARCHITECTURE.md
+!README.md
+
+
+
+
+

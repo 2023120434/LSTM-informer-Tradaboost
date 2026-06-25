@@ -1,0 +1,123 @@
+# 真实数据集接入配置文件
+
+# 数据配置
+data:
+  input_file: "data/raw/real_wq_meteo_data.csv"  # 输入数据文件路径
+  output_dir: "data/processed/"                   # 输出目录
+  target_col: "DO_mg_per_L"                      # 目标变量列名
+  time_col: "timestamp"                          # 时间列名
+  
+# 特征工程配置
+features:
+  # 滞后特征
+  lag_periods: [1, 2, 3, 6, 12, 24]             # 滞后时间点（小时）
+  
+  # 滚动窗口特征
+  rolling_windows: [3, 6, 12, 24]               # 滚动窗口大小（小时）
+  rolling_stats: ["mean", "std", "min", "max"]  # 滚动统计量
+  
+  # 时间特征
+  temporal_features:
+    cyclical: ["hour", "day", "month"]          # 周期性特征
+    trend: ["time_index", "linear_trend"]       # 趋势特征
+    seasonal: ["season", "is_weekend"]          # 季节性特征
+
+# 模型配置
+model:
+  d_model: 512                                   # 模型维度
+  n_past: 36                                     # 过去时间步数（小时）
+  n_future: 12                                   # 预测未来时间步数（小时）
+  dropout: 0.1                                   # Dropout比例
+  learning_rate: 0.001                          # 学习率
+  batch_size: 32                                 # 批大小
+  epochs: 100                                    # 训练轮数
+  
+  # LSTM配置
+  lstm:
+    hidden_size: 512                             # LSTM隐藏层大小
+    num_layers: 2                                # LSTM层数
+    bidirectional: false                         # 是否双向LSTM
+    
+  # 注意力机制配置
+  attention:
+    num_heads: 8                                 # 注意力头数
+    attention_type: "prob_sparse"                # 注意力类型
+    factor: 5.0                                  # 稀疏因子
+
+# 训练配置
+training:
+  test_size: 0.1                                # 测试集比例
+  val_size: 0.1                                 # 验证集比例
+  random_state: 42                              # 随机种子
+  
+  # 早停配置
+  early_stopping:
+    patience: 10                                 # 早停耐心值
+    min_delta: 0.001                            # 最小改善阈值
+    
+  # 学习率调度
+  lr_scheduler:
+    type: "ReduceLROnPlateau"                    # 调度器类型
+    factor: 0.5                                  # 学习率衰减因子
+    patience: 5                                  # 调度器耐心值
+
+# 数据预处理配置
+preprocessing:
+  # 缺失值处理
+  missing_values:
+    method: "interpolate"                        # 插值方法
+    limit: 3                                     # 最大插值次数
+    
+  # 异常值处理
+  outliers:
+    method: "iqr"                                # 异常值检测方法
+    factor: 1.5                                  # IQR因子
+    
+  # 数据归一化
+  normalization:
+    method: "minmax"                             # 归一化方法
+    range: [0, 1]                                # 归一化范围
+    
+  # 数据清洗
+  cleaning:
+    remove_duplicates: true                      # 是否移除重复值
+    remove_constant: true                        # 是否移除常数列
+    remove_high_correlation: true                # 是否移除高相关列
+    correlation_threshold: 0.95                  # 相关性阈值
+
+# 评估配置
+evaluation:
+  metrics: ["mse", "mae", "rmse", "r2", "mape"] # 评估指标
+  save_predictions: true                         # 是否保存预测结果
+  save_plots: true                               # 是否保存图表
+  
+  # 预测结果保存
+  output:
+    predictions_file: "results/predictions/real_data_predictions.csv"
+    plots_dir: "results/plots/real_data/"
+    model_dir: "models/saved/real_data/"
+
+# 日志配置
+logging:
+  level: "INFO"                                  # 日志级别
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  file: "logs/real_data_integration.log"        # 日志文件路径
+
+# 硬件配置
+hardware:
+  device: "auto"                                 # 设备选择 (auto, cpu, cuda)
+  num_workers: 4                                 # 数据加载器工作进程数
+  pin_memory: true                               # 是否固定内存
+  
+# 实验配置
+experiment:
+  name: "real_data_experiment"                   # 实验名称
+  description: "真实数据集LSTM-Informer实验"     # 实验描述
+  tags: ["real_data", "lstm_informer", "water_quality"] # 实验标签
+  
+  # 版本控制
+  version: "1.0.0"                               # 版本号
+  author: "LSTM-Informer Team"                   # 作者
+  created_at: "2024-01-01"                       # 创建时间
+
+
